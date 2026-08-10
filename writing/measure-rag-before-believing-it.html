@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>I measured my RAG system before believing it — Awais Ahmed</title>
-<meta name="description" content="Building spanscore, an open-source eval harness that scores RAG pipelines and agents from OpenTelemetry traces — and what a retrieval upgrade actually buys when you measure it properly." />
+<title>I measured my RAG system before believing it · Awais Ahmed</title>
+<meta name="description" content="Building spanscore, an open-source eval harness that scores RAG pipelines and agents from OpenTelemetry traces, and what a retrieval upgrade actually buys when you measure it properly." />
 <link rel="canonical" href="https://a-awais.com/writing/measure-rag-before-believing-it" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="I measured my RAG system before believing it" />
-<meta property="og:description" content="My RAG eval reported perfect recall — because it couldn't miss. So I built spanscore, measured what a retrieval upgrade actually buys, and calibrated the LLM judge against my own labels." />
+<meta property="og:description" content="My RAG eval reported perfect recall, because it couldn't miss. So I built spanscore, measured what a retrieval upgrade actually buys, and calibrated the LLM judge against my own labels." />
 <meta property="og:url" content="https://a-awais.com/writing/measure-rag-before-believing-it" />
 <meta property="og:image" content="https://a-awais.com/assets/og/measure-rag-card.png" />
 <meta property="og:image:width" content="1200" />
@@ -18,83 +18,145 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://a-awais.com/assets/og/measure-rag-card.png" />
 <meta name="twitter:title" content="I measured my RAG system before believing it" />
-<meta name="twitter:description" content="My RAG eval reported perfect recall — because it couldn't miss. Building a calibrated eval harness, with real numbers." />
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<meta name="twitter:description" content="My RAG eval reported perfect recall, because it couldn't miss. Building a calibrated eval harness, with real numbers." />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 <style>
   @font-face {
-    font-family: "Inter";
+    font-family: "Archivo";
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url("/assets/fonts/inter-var.woff2") format("woff2");
+    src: url("../assets/fonts/archivo-var.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 300 500;
+    font-display: swap;
+    src: url("../assets/fonts/newsreader-var.woff2") format("woff2");
   }
 </style>
 <script>
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
 <style>
-  :root, [data-theme="dark"] { --bg:#0a0a0a; --bg-card:#141414; --text:#e5e5e5; --muted:#888; --dim:#555; --border:#222; --good:#4ade80; --bad:#f87171; }
-  [data-theme="light"] { --bg:#fafafa; --bg-card:#fff; --text:#171717; --muted:#666; --dim:#a0a0a0; --border:#e4e4e4; --good:#16a34a; --bad:#dc2626; }
+  :root, [data-theme="light"] {
+    --paper:#faf9f5; --surface:#f0eee6; --ink:#141413; --mute:#5c5a54;
+    --rule:rgba(20,20,19,.22); --rule-soft:rgba(20,20,19,.1);
+    --clay:#cc785c; --clay-deep:#a94f30; --good:#3f7d3f; --bad:#a94f30;
+  }
+  [data-theme="dark"] {
+    --paper:#141413; --surface:#1f1e1d; --ink:#f5f4ef; --mute:#a3a09a;
+    --rule:rgba(245,244,239,.26); --rule-soft:rgba(245,244,239,.13);
+    --clay:#d97757; --clay-deep:#e08b6d; --good:#8bbf8b; --bad:#e08b6d;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-    font-family:"Inter",system-ui,-apple-system,sans-serif;
-    font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:42rem; margin:0 auto; padding:56px 24px 96px; }
-  a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
-  .back { font-size:14px; color:var(--muted); text-decoration:none; display:inline-block; margin-bottom:44px; }
-  .back:hover { color:var(--text); }
-  h1 { font-weight:700; font-size:30px; line-height:1.25; margin:0 0 8px; letter-spacing:-0.02em; }
-  .date { font-size:13px; color:var(--dim); margin:0 0 44px; }
-  h2 { font-weight:600; font-size:20px; margin:40px 0 12px; letter-spacing:-0.01em; }
-  p { margin:0 0 20px; color:var(--muted); }
-  p b, p strong, li b { color:var(--text); font-weight:600; }
-  ul { color:var(--muted); margin:0 0 20px; padding-left:22px; }
-  li { margin-bottom:6px; }
-  blockquote { margin:24px 0; padding-left:18px; border-left:2px solid var(--border); color:var(--muted); font-style:italic; }
-  pre { background:var(--bg-card); border:1px solid var(--border); padding:16px; border-radius:8px; overflow:auto; font-size:13px; line-height:1.55; color:var(--muted); }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9em; }
-  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:0 0 20px; }
-  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--border); color:var(--muted); }
-  th { color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; }
-  td.n { font-family:ui-monospace,Menlo,monospace; white-space:nowrap; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, sans-serif;
+    font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:40rem; margin:0 auto; padding:40px 24px 96px; }
+  a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--clay); text-underline-offset:3px; }
+  a:hover { color:var(--clay-deep); }
+  ::selection { background:rgba(204,120,92,.3); }
+  :focus-visible { outline:2px solid var(--clay-deep); outline-offset:3px; }
+
+  .back {
+    display:inline-block; margin-bottom:48px; padding-bottom:14px;
+    font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--mute);
+    text-decoration:none; border-bottom:2px solid var(--rule); width:100%;
+  }
+  .back:hover { color:var(--ink); }
+
+  h1 {
+    font-family:"Newsreader", Georgia, serif; font-weight:400; font-size:42px;
+    line-height:1.1; letter-spacing:-0.02em; margin:0 0 12px; text-wrap:pretty;
+  }
+  .date { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--clay-deep); margin:0 0 44px; }
+  h2 {
+    font-family:"Newsreader", Georgia, serif; font-weight:500; font-size:26px;
+    letter-spacing:-0.015em; line-height:1.2; margin:48px 0 14px;
+    padding-top:20px; border-top:2px solid var(--rule);
+  }
+  p { margin:0 0 22px; color:var(--mute); }
+  p b, p strong, li b, td b { color:var(--ink); font-weight:600; }
+  i, em { font-style:italic; }
+  ul { color:var(--mute); margin:0 0 22px; padding-left:20px; }
+  li { margin-bottom:8px; }
+  li::marker { color:var(--clay); }
+  blockquote {
+    margin:26px 0; padding:4px 0 4px 20px; border-left:2px solid var(--clay);
+    color:var(--ink); font-family:"Newsreader", Georgia, serif; font-size:20px;
+    line-height:1.5; font-style:italic;
+  }
+  pre {
+    background:var(--surface); border:0; border-left:2px solid var(--rule);
+    padding:18px 20px; border-radius:0; overflow:auto;
+    font-size:13px; line-height:1.6; color:var(--mute); margin:0 0 22px;
+  }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; }
+  p code, li code, td code { background:var(--surface); padding:1px 5px; color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 22px; }
+  th, td { text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--rule-soft); color:var(--mute); }
+  thead th { border-bottom:2px solid var(--rule); color:var(--mute); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
+  th { color:var(--mute); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
+  td.n, .num { font-family:ui-monospace, Menlo, monospace; white-space:nowrap; font-variant-numeric:tabular-nums; }
   .up { color:var(--good); } .down { color:var(--bad); }
-  .note { font-size:13.5px; color:var(--dim); }
+  .note { font-size:14px; color:var(--mute); }
+  figure { margin:0 0 22px; }
+  figcaption { font-size:13px; color:var(--mute); margin-top:8px; }
+  img { max-width:100%; display:block; }
+  hr, .hr { border:0; border-top:2px solid var(--rule); margin:40px 0; }
+
+  .endnote {
+    margin-top:56px; padding-top:24px; border-top:2px solid var(--rule);
+    font-size:15px; color:var(--mute); line-height:1.6;
+  }
+  .endnote a { color:var(--clay-deep); }
+
+  @media (max-width:640px) {
+    body { font-size:16px; }
+    h1 { font-size:32px; }
+    h2 { font-size:22px; }
+    .wrap { padding:32px 20px 72px; }
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/">← Awais Ahmed</a>
+    <a class="back" href="../">← Awais Ahmed · AI Engineer</a>
     <h1>I measured my RAG system before believing it</h1>
     <p class="date">July 2026 · 12 min read</p>
 
     <p>The eval suite for my RAG project was 10 queries over 5 documents, and it reported a
-    perfect <b>recall@5 of 1.00</b>. Not because retrieval was perfect — because with five
+    perfect <b>recall@5 of 1.00</b>. Not because retrieval was perfect. With five
     documents and top-5 retrieval, <b>the system literally cannot miss</b>. Every number that
     eval ever produced was a compliment, not a measurement. And I don't think my setup was
     unusual: most RAG pipelines I've seen are evaluated by a demo that looked right, a smoke
     test that saturated months ago, and everyone's memory of both.</p>
 
-    <p>I wanted to know what my retrieval upgrades were actually worth — chunking strategy,
-    hybrid search, reranking — with numbers I could defend and rerun. So I built the
+    <p>I wanted to know what my retrieval upgrades were actually worth, across chunking strategy,
+    hybrid search and reranking, with numbers I could defend and rerun. So I built the
     measurement infrastructure first and made it open source:
     <a href="https://github.com/aawais-ai/spanscore">spanscore</a>, an evaluation harness that
     scores RAG pipelines and agents from their OpenTelemetry traces. Then I ran the experiment:
     naive retrieval versus a properly engineered pipeline, under conditions anyone can
-    reproduce. The improvement turned out to be real — and it looked nothing like I expected,
-    or like any single number could describe.</p>
+    reproduce. The improvement turned out to be real. It also looked nothing like I expected,
+    and nothing like any single number could describe.</p>
 
     <h2>Why eyeballing fails</h2>
 
     <p>Here's a concrete failure that never shows up when you spot-check a demo. One of my test
     queries asks: <i>"What is the deductible on the premium tier of the home policy?"</i> The
-    correct answer — 150 EUR — sits in a coverage document, two lines below the other tiers.
+    correct answer, 150 EUR, sits in a coverage document, two lines below the other tiers.
     The baseline pipeline chunks documents into fixed 280-character windows, and the window
     boundary happened to fall between "the plus tier has a 300 EUR deductible" and the premium
     tier's line. The model answered:</p>
@@ -103,23 +165,23 @@
     However, the plus tier has a 300 EUR deductible, and the basic tier has 500 EUR."</blockquote>
 
     <p>That answer looks <i>great</i> in a demo. It's grounded, it cites its source, it
-    helpfully offers adjacent facts, and it's useless — the one number the user asked for was
+    helpfully offers adjacent facts, and it's useless: the one number the user asked for was
     sliced off by a chunker. Retrieval "worked" (the right document came back), generation
     "worked" (nothing hallucinated), and the system still failed. You will not catch this class
     of bug by eyeballing, because every component looks locally correct. You catch it with a
-    metric that checks whether the <b>gold fact</b> made it into the retrieved context — and
+    metric that checks whether the <b>gold fact</b> made it into the retrieved context, and
     that requires a gold set.</p>
 
     <h2>Building a gold set I could defend</h2>
 
     <p>A saturated eval set is worse than none, because it keeps emitting reassuring numbers.
-    The fix is not more queries over the same tiny corpus — it's a corpus large and confusable
+    The fix is not more queries over the same tiny corpus. It's a corpus large and confusable
     enough that a retriever can actually be wrong, and gold cases precise enough to catch the
     chunk-boundary failure above. Eval sets sized for a smoke test quietly become the thing a
     team quotes; this one is sized to discriminate.</p>
 
     <p>The benchmark is deliberately built to be confusable: <b>16 insurance policy
-    documents, 60 cases</b>, with near-collisions everywhere — four different deductibles
+    documents, 60 cases</b>, with near-collisions everywhere: four different deductibles
     (150, 300, 500, 1000 EUR) attached to different products, five different "within X days"
     periods, competing 5-percent discounts. Each case has the query, the relevant documents,
     a reference answer, and one or more <b>gold facts</b>: literal spans that must appear in
@@ -129,7 +191,7 @@
     <ul>
       <li><b>Grounding is checked by a script, not by discipline.</b> A case only enters
       <code>gold.jsonl</code> if its gold facts are verbatim substrings of its source documents.
-      Synthetic case generation drifts — the generator paraphrases, and suddenly your
+      Synthetic case generation drifts: the generator paraphrases, and suddenly your
       "sufficiency" metric measures paraphrase luck instead of chunking quality.</li>
       <li><b>Disclose what the corpus is.</b> Mine is a constructed benchmark written for this
       experiment, not a dump of the production corpus (which I couldn't publish anyway). What
@@ -138,12 +200,12 @@
 
     <h2>The experiment: v1 vs v2</h2>
 
-    <p>Both pipelines run end-to-end and emit OpenTelemetry-style spans — a retrieval span with
+    <p>Both pipelines run end-to-end and emit OpenTelemetry-style spans: a retrieval span with
     the ranked documents, an LLM span with the generated answer and token usage. spanscore
     scores the <i>traces</i>, not the code: the harness never imports the pipeline.</p>
 
     <ul>
-      <li><b>v1 (baseline):</b> fixed-size 280-character chunks + BM25 — the shape of most
+      <li><b>v1 (baseline):</b> fixed-size 280-character chunks + BM25, the shape of most
       first RAG implementations.</li>
       <li><b>v2:</b> heading-aware chunking (one chunk per document section, title kept as
       context) + hybrid retrieval: BM25 and <code>text-embedding-3-small</code> fused with
@@ -151,7 +213,7 @@
       answer-from-context-only with citations.</li>
     </ul>
 
-    <p>Every judge-backed metric below is a mean with a 95% bootstrap confidence interval —
+    <p>Every judge-backed metric below is a mean with a 95% bootstrap confidence interval,
     never a bare number. 60 cases each, identical for both systems:</p>
 
     <table>
@@ -169,16 +231,16 @@
 
     <ul>
       <li><b>The headline retrieval metric barely moved.</b> Recall@1 improved by 2.5 points and
-      the confidence interval touches zero — on this benchmark I cannot claim v2 finds the right
+      the confidence interval touches zero. On this benchmark I cannot claim v2 finds the right
       document first any more often than v1 does. If I had only looked at recall, I'd have
       called the upgrade a wash.</li>
       <li><b>The real win was never "retrieval accuracy".</b> It was <i>context sufficiency</i>:
       +15.8 points, the largest and most significant delta on the board. Heading-aware chunking
       stopped slicing facts in half. That single change propagated downstream into +6.4
-      faithfulness and +7.9 answer correctness — the metrics a user actually feels.</li>
+      faithfulness and +7.9 answer correctness, the metrics a user actually feels.</li>
       <li><b>No single number describes this upgrade.</b> The honest summary is a vector:
       ranking barely changed, answerability changed a lot. The largest genuine relative
-      improvement on the board is ~19% — on a metric I didn't have a name for before building
+      improvement on the board is ~19%, on a metric I didn't have a name for before building
       the harness. If I had to compress this to one "retrieval improved by X%" soundbite,
       whichever metric I picked would misrepresent the other six.</li>
     </ul>
@@ -198,23 +260,23 @@ kendall tau-b: 0.890
 exact agreement: 91.7%
 mean bias (judge - human): -0.017</pre>
 
-    <p>Quadratic-weighted Cohen's κ of 0.95 is high — the judge is usable for this rubric on
+    <p>Quadratic-weighted Cohen's κ of 0.95 is high: the judge is usable for this rubric on
     this domain. But <i>exact</i> agreement is only 91.7%, and the confusion matrix showed the
     disagreements aren't random noise; they're two systematic habits:</p>
 
     <ul>
       <li><b>The judge is harsh on honest refusals.</b> Every answer of the form "the context
       doesn't contain this" got a 1 ("does not address the question") where the rubric says 2
-      ("unanswered"). An honest refusal and a hallucination scored identically — which is
+      ("unanswered"). An honest refusal and a hallucination scored identically, which is
       exactly the behaviour you don't want to optimize your pipeline against.</li>
       <li><b>The judge is lenient about omissions.</b> Answers that addressed the question but
       dropped a fact from the reference kept getting 5s where the rubric says 4. And in one
       rationale the judge confidently called two correct figures "incorrect information" while
-      scoring — right verdict, wrong reasoning. It reads convincingly either way; that's the
+      scoring: right verdict, wrong reasoning. It reads convincingly either way; that's the
       trap.</li>
     </ul>
 
-    <p>Neither pattern flips this experiment's conclusion — the biases are small and symmetric
+    <p>Neither pattern flips this experiment's conclusion. The biases are small and symmetric
     across both systems. But I only know that <i>because I measured it</i>, and now there's a
     number that says how much to trust the judge column. One design decision I'd defend hard:
     spanscore <b>refuses to report κ on fewer than 30 labels</b>. Agreement statistics on a
@@ -223,13 +285,13 @@ mean bias (judge - human): -0.017</pre>
     <h2>Gating CI on evals without the gate crying wolf</h2>
 
     <p>A harness you run by hand is a harness you'll stop running, so the point of all this is
-    a CI gate. The naive version — "fail if any metric dropped" — flaps constantly on judge
+    a CI gate. The naive version, "fail if any metric dropped", flaps constantly on judge
     variance and small samples, and a gate that flaps trains everyone to ignore it. spanscore's
     gate blocks only when a regression is <b>statistically significant</b> (a paired bootstrap
     over cases, so per-case correlation is preserved) <b>and practically large</b> (beyond a
     per-metric threshold you set in <code>gate.toml</code>). Noise warns; only real damage
-    blocks. Running the gate "backwards" — v1 as a candidate against v2 as baseline, i.e.
-    pretending someone shipped the downgrade — it blocks with exit code 1:</p>
+    blocks. Run the gate "backwards", with v1 as a candidate against v2 as baseline (pretending
+    someone shipped the downgrade), and it blocks with exit code 1:</p>
 
 <pre>$ spanscore gate results-v1.json --baseline results-v2.json --config gate.toml
 recall@3              block   -0.0667  [-0.1333, -0.0167]
@@ -241,30 +303,36 @@ exit code 1</pre>
     <p>Note recall@1 correctly <i>passing</i> in both directions: the gate knows the difference
     between "worse" and "indistinguishable", which is precisely what keeps it credible. The
     traces and the judge cache are committed to the repo, so CI re-scores everything with
-    <b>no API key</b> — a cold run of the whole experiment costs about $0.05; a warm run
+    <b>no API key</b>. A cold run of the whole experiment costs about $0.05; a warm run
     costs nothing.</p>
 
     <h2>What I'd cut with hindsight</h2>
 
     <p>The pipeline comparison was a day. The measurement infrastructure was the project. If I
     were starting again I'd skip the temptation to build evaluators for everything and start
-    with exactly three: recall@k, context sufficiency, and one calibrated judge metric — that
+    with exactly three: recall@k, context sufficiency, and one calibrated judge metric. That
     combination caught every real defect described here. I'd also write the gold-set grounding
     check <i>first</i>; it rejected several of my own hand-written cases for paraphrasing the
     corpus.</p>
 
     <p>Everything here is reproducible from the repo:
-    <a href="https://github.com/aawais-ai/spanscore">github.com/aawais-ai/spanscore</a> — the
+    <a href="https://github.com/aawais-ai/spanscore">github.com/aawais-ai/spanscore</a>: the
     harness (MIT, framework-agnostic, scores any OTel GenAI traces), the 60-case gold set, the
     committed traces, my hand labels, and the
-    <a href="/writing/spanscore-report.html">full interactive report</a> this post's numbers
-    come from. If you have a RAG pipeline you've been describing with an adjective — or a
-    number you can no longer reproduce — <code>pip install spanscore</code> and
+    <a href="/writing/spanscore-report">full interactive report</a> this post's numbers
+    come from. If you have a RAG pipeline you've been describing with an adjective, or a
+    number you can no longer reproduce, <code>pip install spanscore</code> and
     <code>spanscore init</code> is the fastest way I know to find out what's actually true.</p>
 
-    <p class="note">Next post: the same treatment for agent <i>trajectories</i> — scoring tool
+    <p class="note">Next post: the same treatment for agent <i>trajectories</i>: scoring tool
     selection, argument correctness, and loop detection from OpenTelemetry spans, dogfooded on
     my sales-research-agent.</p>
+
+    <div class="endnote">
+      <b style="color:var(--ink)">Awais Ahmed</b> is an AI Engineer in Ingolstadt, Germany, working on
+      LLM systems, retrieval, and evaluation. If your GenAI system is stuck between pilot and
+      production, <a href="../#audit">this is the audit I run</a>.
+    </div>
   </div>
 </body>
 </html>

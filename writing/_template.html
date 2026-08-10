@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <!-- DUPLICATE THIS FILE for each post. Rename to e.g. my-post-slug.html,
      edit the <title>, the <h1>, the date, and the body. Then add a link to it
      in the Writing section of /index.html. -->
-<title>Post title — Awais Ahmed</title>
+<title>Post title · Awais Ahmed</title>
 <meta name="description" content="One-line summary of the post." />
 <link rel="canonical" href="https://a-awais.com/writing/POST-SLUG" />
 <meta property="og:type" content="article" />
@@ -15,58 +15,134 @@
 <meta property="og:url" content="https://a-awais.com/writing/POST-SLUG" />
 <meta property="og:image" content="https://a-awais.com/assets/profile.jpg" />
 <meta name="twitter:card" content="summary" />
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
 <style>
   @font-face {
-    font-family: "Inter";
+    font-family: "Archivo";
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url("/assets/fonts/inter-var.woff2") format("woff2");
+    src: url("../assets/fonts/archivo-var.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 300 500;
+    font-display: swap;
+    src: url("../assets/fonts/newsreader-var.woff2") format("woff2");
   }
 </style>
 <script>
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
 <style>
-  :root, [data-theme="dark"] { --bg:#0a0a0a; --bg-card:#141414; --text:#e5e5e5; --muted:#888; --dim:#555; --border:#222; }
-  [data-theme="light"] { --bg:#fafafa; --bg-card:#fff; --text:#171717; --muted:#666; --dim:#a0a0a0; --border:#e4e4e4; }
+  :root, [data-theme="light"] {
+    --paper:#faf9f5; --surface:#f0eee6; --ink:#141413; --mute:#5c5a54;
+    --rule:rgba(20,20,19,.22); --rule-soft:rgba(20,20,19,.1);
+    --clay:#cc785c; --clay-deep:#a94f30; --good:#3f7d3f; --bad:#a94f30;
+  }
+  [data-theme="dark"] {
+    --paper:#141413; --surface:#1f1e1d; --ink:#f5f4ef; --mute:#a3a09a;
+    --rule:rgba(245,244,239,.26); --rule-soft:rgba(245,244,239,.13);
+    --clay:#d97757; --clay-deep:#e08b6d; --good:#8bbf8b; --bad:#e08b6d;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text);
-    font-family:"Inter",system-ui,-apple-system,sans-serif;
-    font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:42rem; margin:0 auto; padding:56px 24px 96px; }
-  a { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
-  .back { font-size:14px; color:var(--muted); text-decoration:none; display:inline-block; margin-bottom:44px; }
-  .back:hover { color:var(--text); }
-  h1 { font-weight:700; font-size:30px; line-height:1.25; margin:0 0 8px; letter-spacing:-0.02em; }
-  .date { font-size:13px; color:var(--dim); margin:0 0 44px; }
-  h2 { font-weight:600; font-size:20px; margin:40px 0 12px; letter-spacing:-0.01em; }
-  p { margin:0 0 20px; color:var(--muted); }
-  p b, p strong { color:var(--text); font-weight:600; }
-  blockquote { margin:24px 0; padding-left:18px; border-left:2px solid var(--border); color:var(--muted); font-style:italic; }
-  pre { background:var(--bg-card); border:1px solid var(--border); padding:16px; border-radius:8px; overflow:auto; font-size:13.5px; }
-  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.9em; }
+  body {
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, sans-serif;
+    font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:40rem; margin:0 auto; padding:40px 24px 96px; }
+  a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--clay); text-underline-offset:3px; }
+  a:hover { color:var(--clay-deep); }
+  ::selection { background:rgba(204,120,92,.3); }
+  :focus-visible { outline:2px solid var(--clay-deep); outline-offset:3px; }
+
+  .back {
+    display:inline-block; margin-bottom:48px; padding-bottom:14px;
+    font-size:12px; letter-spacing:.07em; text-transform:uppercase; color:var(--mute);
+    text-decoration:none; border-bottom:2px solid var(--rule); width:100%;
+  }
+  .back:hover { color:var(--ink); }
+
+  h1 {
+    font-family:"Newsreader", Georgia, serif; font-weight:400; font-size:42px;
+    line-height:1.1; letter-spacing:-0.02em; margin:0 0 12px; text-wrap:pretty;
+  }
+  .date { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--clay-deep); margin:0 0 44px; }
+  h2 {
+    font-family:"Newsreader", Georgia, serif; font-weight:500; font-size:26px;
+    letter-spacing:-0.015em; line-height:1.2; margin:48px 0 14px;
+    padding-top:20px; border-top:2px solid var(--rule);
+  }
+  p { margin:0 0 22px; color:var(--mute); }
+  p b, p strong, li b, td b { color:var(--ink); font-weight:600; }
+  i, em { font-style:italic; }
+  ul { color:var(--mute); margin:0 0 22px; padding-left:20px; }
+  li { margin-bottom:8px; }
+  li::marker { color:var(--clay); }
+  blockquote {
+    margin:26px 0; padding:4px 0 4px 20px; border-left:2px solid var(--clay);
+    color:var(--ink); font-family:"Newsreader", Georgia, serif; font-size:20px;
+    line-height:1.5; font-style:italic;
+  }
+  pre {
+    background:var(--surface); border:0; border-left:2px solid var(--rule);
+    padding:18px 20px; border-radius:0; overflow:auto;
+    font-size:13px; line-height:1.6; color:var(--mute); margin:0 0 22px;
+  }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.88em; }
+  p code, li code, td code { background:var(--surface); padding:1px 5px; color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 22px; }
+  th, td { text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--rule-soft); color:var(--mute); }
+  thead th { border-bottom:2px solid var(--rule); color:var(--mute); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
+  th { color:var(--mute); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
+  td.n, .num { font-family:ui-monospace, Menlo, monospace; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .up { color:var(--good); } .down { color:var(--bad); }
+  .note { font-size:14px; color:var(--mute); }
+  figure { margin:0 0 22px; }
+  figcaption { font-size:13px; color:var(--mute); margin-top:8px; }
+  img { max-width:100%; display:block; }
+  hr, .hr { border:0; border-top:2px solid var(--rule); margin:40px 0; }
+
+  .endnote {
+    margin-top:56px; padding-top:24px; border-top:2px solid var(--rule);
+    font-size:15px; color:var(--mute); line-height:1.6;
+  }
+  .endnote a { color:var(--clay-deep); }
+
+  @media (max-width:640px) {
+    body { font-size:16px; }
+    h1 { font-size:32px; }
+    h2 { font-size:22px; }
+    .wrap { padding:32px 20px 72px; }
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/">← Awais Ahmed</a>
+    <a class="back" href="../">← Awais Ahmed · AI Engineer</a>
     <h1>Post title</h1>
     <p class="date">Month 2026</p>
 
-    <p>Opening paragraph. Write the post here in plain HTML — one <code>&lt;p&gt;</code> per
+    <p>Opening paragraph. Write the post here in plain HTML, one <code>&lt;p&gt;</code> per
     paragraph, <code>&lt;h2&gt;</code> for section headings.</p>
 
     <h2>A section</h2>
     <p>More text.</p>
+
+    <div class="endnote">
+      <b style="color:var(--ink)">Awais Ahmed</b> is an AI Engineer in Ingolstadt, Germany, working on
+      LLM systems, retrieval, and evaluation. If your GenAI system is stuck between pilot and
+      production, <a href="../#audit">this is the audit I run</a>.
+    </div>
   </div>
 </body>
 </html>

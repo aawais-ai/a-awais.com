@@ -1,463 +1,640 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Awais Ahmed — AI Engineer</title>
-<meta name="description" content="Awais Ahmed — AI Engineer working on LLM systems, RAG, and evaluation: measured retrieval pipelines, LLM-as-judge calibration, and production LLMOps. Based in Ingolstadt, Germany." />
+<title>Awais Ahmed · AI Engineer</title>
+<meta name="description" content="I help European companies get GenAI systems into production: reliably, evaluated, and EU AI Act-compliant. AI Engineer in Ingolstadt, Germany. RAG, LLM evaluation, and production LLMOps." />
 <link rel="canonical" href="https://a-awais.com/" />
 <meta name="author" content="Awais Ahmed" />
+<meta name="theme-color" content="#faf9f5" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Awais Ahmed" />
-<meta property="og:description" content="AI Engineer — LLM systems, RAG, and evaluation. From prototype to production, measured." />
+<meta property="og:description" content="I help European companies get GenAI systems into production: reliably, evaluated, and EU AI Act-compliant." />
 <meta property="og:image" content="https://a-awais.com/assets/profile.jpg" />
 <meta property="og:url" content="https://a-awais.com" />
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+<!-- Self-hosted: no third-party font requests, no IP leak to Google. -->
 <style>
   @font-face {
-    font-family: "Inter";
+    font-family: "Archivo";
     font-style: normal;
     font-weight: 400 700;
     font-display: swap;
-    src: url("/assets/fonts/inter-var.woff2") format("woff2");
+    src: url("assets/fonts/archivo-var.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 300 500;
+    font-display: swap;
+    src: url("assets/fonts/newsreader-var.woff2") format("woff2");
   }
 </style>
+
 <script>
   (function () {
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
-    var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
 
 <style>
-  :root, [data-theme="dark"] {
-    --bg: #0a0a0a;
-    --bg-card: #141414;
-    --bg-hover: #1a1a1a;
-    --text: #e5e5e5;
-    --muted: #888888;
-    --dim: #555555;
-    --border: #222222;
+  :root, [data-theme="light"] {
+    --paper: #faf9f5;
+    --surface: #f0eee6;
+    --ink: #141413;
+    --mute: #5c5a54;
+    --rule: rgba(20,20,19,.22);
+    --rule-soft: rgba(20,20,19,.1);
+    --clay: #cc785c;
+    --clay-deep: #a94f30;
+    --logo-tile: #ffffff;
+    --on-clay: #141413;
+    --on-clay-mute: rgba(20,20,19,.78);
+    --on-clay-rule: rgba(20,20,19,.45);
   }
-  [data-theme="light"] {
-    --bg: #fafafa;
-    --bg-card: #ffffff;
-    --bg-hover: #f2f2f2;
-    --text: #171717;
-    --muted: #666666;
-    --dim: #a0a0a0;
-    --border: #e4e4e4;
+  [data-theme="dark"] {
+    --paper: #141413;
+    --surface: #1f1e1d;
+    --ink: #f5f4ef;
+    --mute: #a3a09a;
+    --rule: rgba(245,244,239,.26);
+    --rule-soft: rgba(245,244,239,.13);
+    --clay: #d97757;
+    --clay-deep: #e08b6d;
+    --logo-tile: #f5f4ef;
+    --on-clay: #141413;
+    --on-clay-mute: rgba(20,20,19,.8);
+    --on-clay-rule: rgba(20,20,19,.4);
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, -apple-system, sans-serif;
     font-size: 15px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    transition: background .2s, color .2s;
   }
-  .container { width: 100%; max-width: 48rem; margin: 0 auto; padding: 0 1.5rem; }
   a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--clay-deep); }
   img { max-width: 100%; display: block; }
+  ::selection { background: rgba(204,120,92,.3); }
+  :focus-visible { outline: 2px solid var(--clay-deep); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-  /* ---------- Nav ---------- */
-  nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 1.5rem; padding-bottom: 1.5rem;
-  }
-  .nav-name { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; }
-  .nav-links { display: flex; align-items: center; gap: 1.15rem; font-size: .84rem; color: var(--muted); }
-  .nav-links a { display: inline-flex; align-items: center; gap: .35rem; transition: color .15s; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-links svg { width: 13px; height: 13px; }
+  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+  .serif { font-family: "Newsreader", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.02em; }
+  .kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--clay-deep); }
+  .label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .rule-strong { border-bottom: 2px solid var(--rule); }
 
-  /* theme toggle */
-  .theme-toggle {
-    background: none; border: 0; cursor: pointer; padding: 0; margin-left: .25rem;
-    display: inline-flex; align-items: center;
+  /* ---------- Header ---------- */
+  header.site {
+    display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    padding: 22px 0 14px; border-bottom: 2px solid var(--rule);
   }
-  .toggle-track {
-    position: relative; width: 38px; height: 20px; border-radius: 999px;
-    background: var(--bg-hover); border: 1px solid var(--border);
-    display: inline-flex; align-items: center; justify-content: space-between;
-    padding: 0 4px; color: var(--muted);
+  .brand { margin-right: auto; display: flex; align-items: baseline; gap: 14px; }
+  .brand .name { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 22px; letter-spacing: -0.01em; }
+  nav.site { display: flex; align-items: center; gap: 22px; font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+  nav.site a { padding-bottom: 3px; border-bottom: 2px solid transparent; }
+  nav.site a:hover { border-bottom-color: var(--clay); color: var(--ink); }
+  #theme-toggle {
+    font-family: inherit; font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 0;
+    padding: 6px 10px; cursor: pointer; line-height: 1;
   }
-  .toggle-track svg { width: 10px; height: 10px; }
-  .toggle-thumb {
-    position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--text); transition: transform .2s;
-  }
-  [data-theme="light"] .toggle-thumb { transform: translateX(18px); }
+  #theme-toggle:hover { background: var(--surface); }
 
-  /* ---------- Sections ---------- */
-  main { padding-bottom: 2rem; }
-  section { padding: 2.6rem 0; }
-  .section-label {
-    font-size: .75rem; font-weight: 500; text-transform: uppercase;
-    letter-spacing: .12em; color: var(--muted); margin-bottom: 1.4rem;
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 600; font-size: 14px; padding: 13px 20px; border: 1px solid var(--rule);
   }
+  .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .btn-primary { background: var(--clay); color: var(--on-clay); border-color: var(--clay); }
+  .btn-primary:hover { background: var(--clay-deep); border-color: var(--clay-deep); color: var(--paper); }
+  .btn-secondary:hover { background: var(--surface); color: var(--ink); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
   /* ---------- Hero ---------- */
-  .hero { display: flex; align-items: flex-start; gap: 2rem; padding: 3.2rem 0 2.2rem; }
-  .hero-text { flex: 1; min-width: 0; }
-  .hero h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: .9rem; }
-  .hero .lede { color: var(--muted); font-size: 1.02rem; line-height: 1.7; }
-  .hero .lede a { text-decoration: underline; text-underline-offset: 3px; transition: color .15s; }
-  .hero .lede a:hover { color: var(--text); }
-  .hero-photo { flex-shrink: 0; text-align: center; }
-  .hero-photo img { width: 10.5rem; border-radius: .6rem; }
-  .hero-photo p { font-size: .72rem; color: var(--dim); margin-top: .5rem; }
-  .btn {
-    display: inline-block; margin-top: 1.4rem; padding: .5rem 1.15rem;
-    font-size: .84rem; border: 1px solid var(--border); border-radius: .4rem;
-    transition: background .15s;
-  }
-  .btn:hover { background: var(--bg-hover); }
+  .hero { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 56px; align-items: start; padding: 64px 0 48px; border-bottom: 2px solid var(--rule); }
+  .hero h1 { font-size: 57px; line-height: 1.06; margin: 24px 0 26px; max-width: 23ch; text-wrap: pretty; font-weight: 400; }
+  .hero .lede { font-size: 18px; line-height: 1.65; color: var(--mute); max-width: 56ch; margin-bottom: 30px; }
+  .portrait { width: 132px; height: auto; margin-bottom: 22px; filter: grayscale(1) contrast(1.06); }
+  .facts { border-top: 2px solid var(--rule); }
+  .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); font-size: 12px; }
+  .facts div:last-child { border-bottom: 0; }
+  .facts dt { letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+  .facts dd { text-align: right; }
+  .facts .avail { color: var(--clay-deep); }
 
-  /* ---------- Cards ---------- */
-  .card {
-    display: block; border: 1px solid var(--border); background: var(--bg-card);
-    border-radius: .55rem; padding: 1.1rem 1.25rem; transition: background .15s;
-  }
-  a.card:hover, .card.hoverable:hover { background: var(--bg-hover); }
-  .stack { display: flex; flex-direction: column; gap: .85rem; }
+  /* ---------- Stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-bottom: 2px solid var(--rule); }
+  .stats > div { padding: 30px 26px; border-right: 1px solid var(--rule-soft); }
+  .stats > div:first-child { padding-left: 0; }
+  .stats > div:last-child { padding-right: 0; border-right: 0; }
+  .stat-n { font-family: "Newsreader", Georgia, serif; font-size: 46px; font-weight: 400; letter-spacing: -0.02em; line-height: 1; color: var(--clay-deep); }
+  .stat-t { font-size: 13px; color: var(--mute); margin-top: 12px; line-height: 1.55; }
 
-  /* experience cards */
-  .xp-head { display: flex; align-items: center; gap: .9rem; }
-  .xp-logo {
-    position: relative; flex-shrink: 0; width: 40px; height: 40px; border-radius: .5rem;
-    overflow: hidden; display: flex; align-items: center; justify-content: center;
-    background: var(--lc, #444); color: #fff; font-weight: 600; font-size: 1.05rem;
-  }
-  .xp-logo img {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: contain; padding: 5px; background: #fff; opacity: 0; transition: opacity .2s;
-  }
-  .xp-title { font-size: .95rem; font-weight: 600; letter-spacing: -0.01em; }
-  .xp-meta { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
-  .xp-meta span::after { content: " · "; color: var(--dim); }
-  .xp-meta span:last-child::after { content: ""; }
-  .card > p { font-size: .875rem; color: var(--muted); line-height: 1.65; margin-top: .8rem; }
-  .card > p b { color: var(--text); font-weight: 500; }
-  .thesis {
-    margin-top: .8rem; padding: .7rem .9rem; border-left: 2px solid var(--border);
-    font-size: .82rem; color: var(--muted); line-height: 1.6;
-  }
-  .thesis b { color: var(--text); font-weight: 500; }
+  /* ---------- Section heads ---------- */
+  section.band { padding: 48px 0 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+  .sec-head h2 { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .sec-head span { font-size: 12px; color: var(--mute); }
 
-  /* ---------- Projects grid ---------- */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-  .proj h3 { font-size: .92rem; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: .4rem; }
-  .proj h3 .arrow { font-size: .75rem; color: var(--dim); }
-  .proj .when { font-size: .72rem; color: var(--dim); margin-top: .1rem; }
-  .proj p { font-size: .84rem; color: var(--muted); line-height: 1.6; margin-top: .55rem; }
-  .proj .tags { margin-top: .7rem; font-size: .72rem; color: var(--dim); }
-  .proj .tags span::after { content: " · "; }
-  .proj .tags span:last-child::after { content: ""; }
+  /* ---------- Feature row ---------- */
+  .feature { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 56px; align-items: start; padding-bottom: 36px; border-bottom: 2px solid var(--rule); }
+  .feature:hover { opacity: .82; }
+  .feature h3 { font-size: 36px; line-height: 1.1; margin: 12px 0 16px; font-weight: 400; }
+  .feature h3 .ext { color: var(--mute); font-size: 22px; }
+  .feature p { font-size: 16px; line-height: 1.65; color: var(--mute); max-width: 58ch; }
+  .spec { border-top: 2px solid var(--rule); padding-top: 16px; }
+  .spec div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule-soft); font-size: 12px; }
+  .spec div:last-child { border-bottom: 0; }
+  .spec span:first-child { color: var(--mute); }
 
-  /* ---------- Simple lists ---------- */
-  .line-list { display: flex; flex-direction: column; gap: .65rem; }
-  .line-item { display: flex; align-items: baseline; gap: .6rem; font-size: .9rem; }
-  .line-item .yr { color: var(--dim); font-size: .78rem; font-variant-numeric: tabular-nums; min-width: 2.6rem; }
-  .line-item .soon { color: var(--dim); font-style: italic; font-size: .84rem; }
-  a.line-item { color: var(--muted); transition: color .15s; }
-  a.line-item:hover { color: var(--text); }
-  a.line-item .ext { color: var(--dim); font-size: .75rem; }
+  /* ---------- Three-up ---------- */
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .three > a { display: block; padding: 30px; border-right: 1px solid var(--rule-soft); border-bottom: 2px solid var(--rule); }
+  .three > a:first-child { padding-left: 0; }
+  .three > a:last-child { padding-right: 0; border-right: 0; }
+  .three > a:hover { background: var(--surface); color: inherit; }
+  .three h3 { font-family: "Newsreader", Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; margin: 12px 0; }
+  .three h3 .ext { color: var(--mute); font-size: 15px; }
+  .three p { font-size: 14px; line-height: 1.65; color: var(--mute); margin-bottom: 18px; }
+  .three .stack { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .three .yr { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+
+  /* ---------- Offer ---------- */
+  .offer { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 56px; align-items: start; padding-bottom: 40px; border-bottom: 2px solid var(--rule); }
+  .offer h3 { font-size: 36px; line-height: 1.1; margin: 12px 0 18px; font-weight: 400; }
+  .offer p { font-size: 16px; line-height: 1.65; color: var(--mute); max-width: 52ch; margin-bottom: 22px; }
+  .price-card { background: var(--surface); padding: 28px 30px; }
+  .price-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 16px; border-bottom: 2px solid var(--rule); }
+  .price-top .amount { font-family: "Newsreader", Georgia, serif; font-size: 32px; font-weight: 400; letter-spacing: -0.01em; line-height: 1; }
+  .price-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--rule-soft); font-size: 13px; }
+  .price-row span:first-child { color: var(--mute); }
+  .deliver { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .deliver li { display: flex; gap: 12px; font-size: 14px; line-height: 1.5; }
+  .deliver .n { color: var(--clay-deep); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Experience ---------- */
+  .xp-head, .xp { display: grid; grid-template-columns: 118px minmax(0,1.05fr) minmax(0,1.3fr); gap: 28px; }
+  .xp-head { padding-bottom: 11px; border-bottom: 2px solid var(--rule); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .xp { padding: 24px 0; border-bottom: 1px solid var(--rule-soft); align-items: start; }
+  .xp:last-of-type { border-bottom: 2px solid var(--rule); }
+  .xp .yr { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--mute); }
+  .xp-role { display: flex; gap: 14px; align-items: flex-start; }
+  .xp-logo { flex-shrink: 0; width: 44px; height: 44px; background: var(--logo-tile); border: 1px solid var(--rule-soft); display: flex; align-items: center; justify-content: center; }
+  .xp-logo img { max-width: 32px; max-height: 24px; object-fit: contain; opacity: 0; transition: opacity .2s; }
+  .xp-title { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+  .xp-org { font-size: 13px; color: var(--mute); margin-top: 3px; }
+  .xp-body { font-size: 14px; line-height: 1.65; color: var(--mute); }
+  .xp-body b { color: var(--ink); font-weight: 600; }
+  .certs { display: flex; gap: 40px; flex-wrap: wrap; padding-top: 22px; font-size: 13px; color: var(--mute); }
+  .certs .on { color: var(--ink); }
+
+  /* ---------- Writing ---------- */
+  .writing-row { display: grid; grid-template-columns: minmax(0,1fr) 240px; gap: 56px; align-items: start; }
+  a.writing-row { padding-bottom: 36px; border-bottom: 2px solid var(--rule); }
+  a.writing-row:hover { opacity: .82; color: inherit; }
+  .writing-row h3 { font-size: 31px; line-height: 1.14; margin: 14px 0; max-width: 32ch; font-weight: 400; }
+  .writing-row p { font-size: 16px; line-height: 1.65; color: var(--mute); max-width: 58ch; }
+  .aside { border-top: 2px solid var(--rule); padding-top: 16px; font-size: 12px; color: var(--mute); }
+  .aside div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule-soft); }
+  .aside div:last-child { border-bottom: 0; }
+  .aside .on { color: var(--ink); }
+  .talks { display: flex; flex-direction: column; gap: 12px; max-width: 52ch; }
+  .talks > div { display: flex; gap: 14px; font-size: 15px; line-height: 1.5; padding-bottom: 12px; border-bottom: 1px solid var(--rule-soft); }
+  .talks > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .talks .n { color: var(--clay-deep); font-variant-numeric: tabular-nums; }
+  .speak-note { border-top: 2px solid var(--rule); padding-top: 16px; font-size: 13px; color: var(--mute); line-height: 1.6; }
+  .speak-note a { color: var(--clay-deep); text-decoration: underline; text-underline-offset: 3px; }
 
   /* ---------- Contact ---------- */
-  .contact-row { display: flex; flex-wrap: wrap; gap: .9rem; }
-  .contact-row .card { display: inline-flex; align-items: center; gap: .55rem; padding: .6rem 1rem; font-size: .86rem; }
-  .contact-row svg { width: 15px; height: 15px; color: var(--muted); }
+  .contact { background: var(--clay); color: var(--on-clay); }
+  .contact .inner { padding: 60px 40px 66px; }
+  .contact .kicker { color: var(--on-clay-mute); }
+  .contact h2 { font-size: 50px; line-height: 1.06; margin: 24px 0 20px; max-width: 24ch; color: var(--on-clay); font-weight: 400; }
+  .contact p { font-size: 17px; line-height: 1.65; margin-bottom: 34px; max-width: 50ch; color: var(--on-clay-mute); }
+  .contact .btn { color: var(--on-clay); border-color: var(--on-clay-rule); }
+  .contact .btn:hover { background: rgba(20,20,19,.1); }
+  .contact .btn-dark { background: #141413; color: #faf9f5; border-color: #141413; }
+  .contact .btn-dark:hover { background: #000000; color: #faf9f5; }
 
-  /* ---------- Footer ---------- */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 2rem 0 2.5rem; font-size: .8rem; color: var(--muted);
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
-  }
-  footer a { transition: color .15s; }
-  footer a:hover { color: var(--text); }
+  footer.site { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 40px 44px; font-size: 12px; color: var(--mute); max-width: 1120px; margin: 0 auto; }
+  footer.site .place { letter-spacing: .07em; text-transform: uppercase; }
 
-  @media (max-width: 640px) {
-    .hero { flex-direction: column-reverse; align-items: center; text-align: center; padding-top: 2rem; }
-    .hero-photo img { width: 8.5rem; margin: 0 auto; }
-    .grid { grid-template-columns: 1fr; }
-    .nav-links { gap: .8rem; }
-    .nav-links .label { display: none; }
-    .nav-links svg { width: 16px; height: 16px; }
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .container, .contact .inner, footer.site { padding-left: 24px; padding-right: 24px; }
+    .hero, .feature, .writing-row, .offer { grid-template-columns: minmax(0,1fr); gap: 32px; }
+    .hero { padding-top: 44px; }
+    .hero h1 { font-size: 38px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats > div { padding: 24px 20px; }
+    .stats > div:nth-child(2) { padding-right: 0; border-right: 0; }
+    .stats > div:nth-child(3) { padding-left: 0; border-bottom: 0; }
+    .stats > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule-soft); }
+    .three { grid-template-columns: minmax(0,1fr); }
+    .three > a { padding: 26px 0; border-right: 0; }
+    .xp, .xp-head { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .xp-head { display: none; }
+    .feature h3, .offer h3 { font-size: 28px; }
+    .contact h2 { font-size: 34px; }
+    .writing-row h3 { font-size: 26px; }
+    .hide-sm { display: none; }
+    .certs { gap: 12px; flex-direction: column; }
   }
 </style>
 </head>
 <body>
 
-  <nav class="container">
-    <a class="nav-name" href="/">Awais Ahmed</a>
-    <div class="nav-links">
-      <a href="#experience"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="label">experience</span></a>
-      <a href="#projects"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg><span class="label">projects</span></a>
-      <a href="#writing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg><span class="label">writing</span></a>
-      <a href="#contact"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="label">contact</span></a>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <span class="toggle-track">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <span class="toggle-thumb"></span>
-        </span>
-      </button>
+<div class="container">
+
+  <header class="site">
+    <div class="brand">
+      <a href="#top" class="name">Awais Ahmed</a>
+      <span class="label hide-sm">AI Engineer · Ingolstadt</span>
     </div>
-  </nav>
+    <nav class="site">
+      <a href="#work">Work</a>
+      <a href="#audit">Consulting</a>
+      <a href="#experience">Experience</a>
+      <a href="#writing">Writing</a>
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
 
-  <main class="container">
+  <section class="hero" id="top">
+    <div>
+      <div class="kicker">Production GenAI · Retrieval · Evaluation · EU AI Act</div>
+      <h1 class="serif">I help European companies get GenAI systems into production. Reliably, evaluated, and EU&nbsp;AI&nbsp;Act-compliant.</h1>
+      <p class="lede">
+        Most GenAI pilots die on the way to production: retrieval nobody measured, prompts nobody
+        evaluated, compliance nobody scoped. I&nbsp;build the systems that survive that trip, and the
+        harnesses that prove they work. AI Engineer at NFON AG, M.Sc. AI candidate, Google Cloud
+        Professional Data Engineer.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#audit">Work with me</a>
+        <a class="btn btn-secondary" href="#work">See the work</a>
+      </div>
+    </div>
+    <div>
+      <img class="portrait" src="assets/profile.jpg" alt="Awais Ahmed" />
+      <dl class="facts">
+        <div><dt>Based</dt><dd>Ingolstadt, DE</dd></div>
+        <div><dt>Now</dt><dd>NFON AG</dd></div>
+        <div><dt>Languages</dt><dd>EN · DE · UR</dd></div>
+        <div><dt>Consulting</dt><dd class="avail">Limited availability</dd></div>
+      </dl>
+    </div>
+  </section>
 
-    <section class="hero">
-      <div class="hero-text">
-        <h1>hey, I'm Awais</h1>
-        <p class="lede">
-          AI Engineer with 3+ years taking Generative AI systems from prototype to production —
-          enterprise <a href="#projects">RAG platforms</a>, LLM fine-tuning, and scalable FastAPI
-          services on Azure and GCP. Google-certified Professional Data Engineer, currently
-          pursuing an M.Sc. in Artificial Intelligence, and experienced in GDPR- and
-          EU&nbsp;AI&nbsp;Act-compliant deployments.
+  <section class="stats">
+    <div>
+      <div class="stat-n serif">+16pts</div>
+      <div class="stat-t">context sufficiency from re-engineering RAG retrieval, with 95% CIs. Measured, not assumed</div>
+    </div>
+    <div>
+      <div class="stat-n serif">98%</div>
+      <div class="stat-t">valid-JSON extraction from a fine-tuned Llama-3-8B, quantised to GGUF</div>
+    </div>
+    <div>
+      <div class="stat-n serif">50%</div>
+      <div class="stat-t">less manual effort in automotive release integration, via Python + Jenkins CI</div>
+    </div>
+    <div>
+      <div class="stat-n serif">3+ yrs</div>
+      <div class="stat-t">GenAI in production under GDPR, from pre-sales scoping to deployed service</div>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <span>Open source and production systems</span>
+    </div>
+
+    <a class="feature" href="https://github.com/aawais-ai/spanscore" target="_blank" rel="noopener">
+      <div>
+        <div class="kicker">Flagship · Open source · 2026</div>
+        <h3 class="serif">spanscore <span class="ext">↗</span></h3>
+        <p>
+          An evaluation harness that scores RAG pipelines and agents straight from their
+          OpenTelemetry traces: retrieval metrics, trajectory evaluation, LLM-as-judge with a
+          calibration module that checks the judge against human labels, and a paired-bootstrap CI
+          gate that blocks only statistically significant regressions. The benchmark is fully
+          reproducible: committed traces and a judge cache re-score without an API key.
         </p>
-        <a class="btn" href="#contact">let's connect</a>
       </div>
-      <div class="hero-photo">
-        <img src="/assets/profile.jpg" alt="Awais Ahmed" />
-        <p>Ingolstadt, Germany</p>
+      <div class="spec">
+        <div><span>Language</span><span>Python</span></div>
+        <div><span>Input</span><span>OpenTelemetry traces</span></div>
+        <div><span>Method</span><span>LLM-as-judge</span></div>
+        <div><span>Statistics</span><span>paired bootstrap</span></div>
+        <div><span>Ships with</span><span>reproducible benchmark</span></div>
       </div>
-    </section>
+    </a>
 
-    <section id="experience">
-      <h2 class="section-label">Experience &amp; Education</h2>
-      <div class="stack">
+    <div class="three">
+      <a href="https://github.com/aawais-ai/enterprise-rag" target="_blank" rel="noopener">
+        <div class="yr">2023 – 2026</div>
+        <h3>Enterprise RAG Platform <span class="ext">↗</span></h3>
+        <p>
+          Production RAG on Terraform-provisioned Azure: dense vector search over Azure AI Search
+          plus cross-encoder reranking, served through FastAPI microservices with GDPR-compliant
+          data handling.
+        </p>
+        <div class="stack">Azure AI Search · Reranking · Terraform</div>
+      </a>
+      <a href="https://github.com/aawais-ai/sales-research-agent" target="_blank" rel="noopener">
+        <div class="yr">2026</div>
+        <h3>sales-research-agent <span class="ext">↗</span></h3>
+        <p>
+          Provider-agnostic research agent on a custom MCP server over a mock CRM, with a
+          code-enforced guardrail that every claim traces back to a real tool result. Claude and
+          OpenAI swap behind one protocol.
+        </p>
+        <div class="stack">MCP · Tool use · 95% coverage</div>
+      </a>
+      <a href="https://github.com/aawais-ai/GithubRepoAssistant" target="_blank" rel="noopener">
+        <div class="yr">2026</div>
+        <h3>GithubRepoAssistant <span class="ext">↗</span></h3>
+        <p>
+          Answers natural-language questions about any public repository. Pydantic AI with ten
+          focused tools over the GitHub REST API that the model chains itself, so you can ask it
+          things like &ldquo;which open issues look stale?&rdquo;
+        </p>
+        <div class="stack">Pydantic AI · GitHub API · async</div>
+      </a>
+    </div>
+  </section>
 
-        <div class="card hoverable">
-          <div class="xp-head">
-            <span class="xp-logo" style="--lc:#13a3a3">N<img alt="" data-srcs="/assets/logos/nfon.png" /></span>
-            <div>
-              <div class="xp-title">AI Engineer · NFON AG</div>
-              <div class="xp-meta"><span>2026 – present</span><span>Remote, Germany</span></div>
-            </div>
-          </div>
-          <p>
-            Building LLM-powered conversational-intelligence features — call-transcription
-            analysis, summarization, and real-time agent assist — for a European
-            cloud-communications platform. I design RAG and agentic workflows over product and
-            customer-interaction data with GDPR- and EU AI Act-compliant handling, and ship the
-            Python/FastAPI inference microservices behind them with containerized CI/CD and
-            automated quality evaluation.
-          </p>
-        </div>
+  <section class="band" id="audit">
+    <div class="sec-head">
+      <h2>Work with me</h2>
+      <span>Limited availability alongside my role at NFON</span>
+    </div>
 
-        <div class="card hoverable">
-          <div class="xp-head">
-            <span class="xp-logo" style="--lc:#00467f">T<img alt="" data-srcs="/assets/logos/thi.png" /></span>
-            <div>
-              <div class="xp-title">M.Sc., Artificial Intelligence · TH Ingolstadt</div>
-              <div class="xp-meta"><span>2026 – present</span><span>alongside full-time work</span></div>
-            </div>
-          </div>
-          <p>Graduate study in AI, pursued part-time while working as an AI Engineer.</p>
-        </div>
-
-        <div class="card hoverable">
-          <div class="xp-head">
-            <span class="xp-logo" style="--lc:#0a3d62">S<img alt="" data-srcs="/assets/logos/sii.png" /></span>
-            <div>
-              <div class="xp-title">Data &amp; AI Engineer · SII Technologies</div>
-              <div class="xp-meta"><span>2023 – 2026</span><span>Ingolstadt, Germany</span></div>
-            </div>
-          </div>
-          <p>
-            Architected and deployed an enterprise RAG platform on Terraform-provisioned Azure
-            (FastAPI, Azure AI Search, Docker), with a multi-stage retrieval pipeline of dense
-            vector search plus cross-encoder reranking; fine-tuned
-            Llama-3-8B (QLoRA/Unsloth) to <b>98% valid-JSON extraction</b> and quantized to GGUF
-            for cost-efficient self-hosted inference. Also built the FastAPI backend of an
-            automotive recommendation engine (NLP query parsing, VIN detection, live data
-            enrichment) through to a client-facing demo, delivered a Jira ticket-analytics
-            solution (.NET + Power BI) and Tableau HR dashboards, and drove technical pre-sales —
-            scoping requirements, building proof-of-concepts, and presenting architectures that
-            converted prospects into signed projects.
-          </p>
-        </div>
-
-        <div class="card hoverable">
-          <div class="xp-head">
-            <span class="xp-logo" style="--lc:#2b6cb0">e<img alt="" data-srcs="/assets/logos/esolutions.png" /></span>
-            <div>
-              <div class="xp-title">Software Integration Engineer · e.solutions GmbH</div>
-              <div class="xp-meta"><span>2020 – 2022</span><span>Ingolstadt, Germany</span></div>
-            </div>
-          </div>
-          <p>
-            Developed Python automation and Jenkins CI pipelines for automotive software releases,
-            cutting manual integration effort by <b>50%</b> and streamlining OEM release cycles
-            and Artifactory artifact management.
-          </p>
-        </div>
-
-        <div class="card hoverable">
-          <div class="xp-head">
-            <span class="xp-logo" style="--lc:#00467f">T<img alt="" data-srcs="/assets/logos/thi.png" /></span>
-            <div>
-              <div class="xp-title">B.Eng., Engineering &amp; Management · TH Ingolstadt</div>
-              <div class="xp-meta"><span>2019 – 2023</span><span>grade 1.5 · focus: Data Science, AI Decision Systems</span></div>
-            </div>
-          </div>
-          <div class="thesis">
-            <b>B.Eng. thesis · AIMotion Bavaria (Oct 2022 – Feb 2023)</b><br />
-            Applied machine learning and clustering (K-means, Fuzzy c-means, Affinity Propagation)
-            to large-scale unlabelled vehicle-trajectory data from the rounD dataset — recorded at
-            three German roundabouts — to identify functional driving patterns for
-            smart-infrastructure and automated traffic. Found that a vehicle's spatial properties
-            strongly predict its roundabout exit, and that velocity profiles cluster tightly by
-            exit, making velocity a reliable predictor of future behaviour.
-          </div>
-        </div>
-
+    <div class="offer">
+      <div>
+        <div class="kicker">Fixed-price engagement</div>
+        <h3 class="serif">GenAI Production Readiness Audit</h3>
+        <p>
+          One week, fixed scope, fixed price. I review the system you have and tell you exactly what
+          stands between it and production: architecture, retrieval quality, evaluation, and the
+          GDPR and EU AI Act gaps that surface late and cost the most.
+        </p>
+        <p>
+          You leave with a report you can act on with or without me. Built for German Mittelstand
+          teams and the agencies delivering for them.
+        </p>
+        <a class="btn btn-primary" href="#contact">Enquire about the audit</a>
       </div>
-    </section>
-
-    <section id="projects">
-      <h2 class="section-label">Projects</h2>
-      <div class="grid">
-
-        <a class="card proj" href="https://github.com/aawais-ai/spanscore" target="_blank" rel="noopener">
-          <h3>spanscore <span class="arrow">↗</span></h3>
-          <div class="when">2026</div>
-          <p>
-            Open-source eval harness that scores RAG pipelines and AI agents from their
-            OpenTelemetry traces: retrieval metrics, trajectory evaluation, LLM-as-judge with a
-            built-in calibration module (judge vs. human labels), and a paired-bootstrap CI gate
-            that blocks only statistically significant regressions. Ships with a fully
-            reproducible benchmark — committed traces and judge cache re-score without an API key.
-          </p>
-          <div class="tags"><span>Python</span><span>OpenTelemetry</span><span>LLM-as-judge</span><span>bootstrap stats</span><span>CI</span></div>
-        </a>
-
-        <a class="card proj" href="https://github.com/aawais-ai/enterprise-rag" target="_blank" rel="noopener">
-          <h3>Enterprise RAG Platform <span class="arrow">↗</span></h3>
-          <div class="when">2023 – 2026</div>
-          <p>
-            Production RAG platform on Terraform-provisioned Azure. Dense vector search over
-            Azure AI Search plus cross-encoder reranking over a naive top-k baseline, served
-            through FastAPI microservices with GDPR-compliant data handling. What a pipeline
-            upgrade like this actually buys, measured properly, is in the writing section below.
-          </p>
-          <div class="tags"><span>RAG</span><span>Azure AI Search</span><span>reranking</span><span>FastAPI</span><span>Terraform</span></div>
-        </a>
-
-        <a class="card proj" href="https://github.com/aawais-ai/sales-research-agent" target="_blank" rel="noopener">
-          <h3>sales-research-agent <span class="arrow">↗</span></h3>
-          <div class="when">2026</div>
-          <p>
-            Provider-agnostic sales-research agent with a custom MCP server over a mock CRM.
-            Researches firmographics, detects buying signals, finds decision-makers, and drafts
-            outreach — with a code-enforced guardrail that every fact traces back to a real tool
-            result. Claude and OpenAI swap behind one protocol.
-          </p>
-          <div class="tags"><span>Python</span><span>MCP</span><span>tool use</span><span>mypy --strict</span><span>95% coverage</span></div>
-        </a>
-
-        <a class="card proj" href="https://github.com/aawais-ai/GithubRepoAssistant" target="_blank" rel="noopener">
-          <h3>GithubRepoAssistant <span class="arrow">↗</span></h3>
-          <div class="when">2026</div>
-          <p>
-            LLM-powered assistant that answers natural-language questions about any public GitHub
-            repository. Built on Pydantic AI with ten focused tools over the GitHub REST API that
-            the model chains automatically to answer questions like "which open issues look
-            stale?"
-          </p>
-          <div class="tags"><span>Python</span><span>Pydantic AI</span><span>GitHub API</span><span>async</span></div>
-        </a>
-
-        <div class="card proj">
-          <h3>Certifications</h3>
-          <div class="line-list" style="margin-top:.7rem">
-            <div class="line-item"><span class="yr">2025</span><span>Google Cloud — Professional Data Engineer</span></div>
-            <div class="line-item"><span class="yr">2025</span><span>NVIDIA Certified Associate — Generative AI &amp; LLMs</span></div>
-          </div>
+      <div class="price-card">
+        <div class="price-top">
+          <span class="label">Fixed price</span>
+          <span class="amount">€4,900</span>
         </div>
-
+        <div class="price-row"><span>Duration</span><span>5–6 days</span></div>
+        <div class="price-row"><span>Languages</span><span>German or English</span></div>
+        <div class="label" style="padding-top:16px">You receive</div>
+        <ul class="deliver">
+          <li><span class="n">01</span><span>Architecture &amp; retrieval-quality review</span></li>
+          <li><span class="n">02</span><span>Evaluation plan: what to measure, and how you'll know it improved</span></li>
+          <li><span class="n">03</span><span>GDPR &amp; EU AI Act gap list by risk class</span></li>
+          <li><span class="n">04</span><span>Written report with a prioritised fix list</span></li>
+          <li><span class="n">05</span><span>90-minute workshop with your team</span></li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="writing">
-      <h2 class="section-label">Writing</h2>
-      <div class="line-list">
-        <div class="line-item">
-          <span class="yr">2026</span>
-          <a href="/writing/measure-rag-before-believing-it">I measured my RAG system before believing it — building a calibrated eval harness</a>
+  <section class="band" id="experience">
+    <div class="sec-head">
+      <h2>Experience &amp; education</h2>
+      <span>2019 to today</span>
+    </div>
+
+    <div class="xp-head">
+      <div>Years</div>
+      <div>Role</div>
+      <div>What it amounted to</div>
+    </div>
+
+    <div class="xp">
+      <div class="yr">since 2026</div>
+      <div class="xp-role">
+        <span class="xp-logo"><img data-srcs="assets/logos/nfon.png" alt="NFON" /></span>
+        <span>
+          <span class="xp-title">AI Engineer</span>
+          <span class="xp-org">NFON AG · Remote, Germany</span>
+        </span>
+      </div>
+      <div class="xp-body">
+        Conversational-intelligence features for a European cloud-communications platform: call
+        transcription analysis, summarisation, and real-time agent assist. RAG and agentic workflows
+        over customer-interaction data, GDPR and EU AI Act compliant, behind Python/FastAPI
+        inference services with containerised CI/CD and automated quality evaluation.
+      </div>
+    </div>
+
+    <div class="xp">
+      <div class="yr">2023 – 2026</div>
+      <div class="xp-role">
+        <span class="xp-logo"><img data-srcs="assets/logos/sii.png" alt="SII Technologies" /></span>
+        <span>
+          <span class="xp-title">Data &amp; AI Engineer</span>
+          <span class="xp-org">SII Technologies · Ingolstadt</span>
+        </span>
+      </div>
+      <div class="xp-body">
+        Architected the enterprise RAG platform above, replacing naive top-k retrieval with hybrid
+        search and cross-encoder reranking, and fine-tuned Llama-3-8B (QLoRA/Unsloth) to <b>98% valid-JSON
+        extraction</b>, quantised to GGUF for cheap self-hosted inference. Also the FastAPI backend of
+        an automotive recommendation engine through to client demo, a Jira analytics solution
+        (.NET + Power BI), and technical pre-sales, building the proof-of-concepts and architectures
+        that turned prospects into signed projects.
+      </div>
+    </div>
+
+    <div class="xp">
+      <div class="yr">2020 – 2022</div>
+      <div class="xp-role">
+        <span class="xp-logo"><img data-srcs="assets/logos/esolutions.png" alt="e.solutions" /></span>
+        <span>
+          <span class="xp-title">Software Integration Engineer</span>
+          <span class="xp-org">e.solutions GmbH · Ingolstadt</span>
+        </span>
+      </div>
+      <div class="xp-body">
+        Python automation and Jenkins CI for automotive software releases, cutting manual integration
+        effort by <b>50%</b>, speeding up OEM release cycles and tidying up Artifactory artifact
+        management.
+      </div>
+    </div>
+
+    <div class="xp">
+      <div class="yr">since 2026</div>
+      <div class="xp-role">
+        <span class="xp-logo"><img data-srcs="assets/logos/thi.png" alt="TH Ingolstadt" /></span>
+        <span>
+          <span class="xp-title">M.Sc., Artificial Intelligence</span>
+          <span class="xp-org">TH Ingolstadt · part-time</span>
+        </span>
+      </div>
+      <div class="xp-body">
+        Graduate study in AI alongside full-time engineering, with coursework and thesis aimed at LLM
+        evaluation and agent reliability.
+      </div>
+    </div>
+
+    <div class="xp">
+      <div class="yr">2019 – 2023</div>
+      <div class="xp-role">
+        <span class="xp-logo"><img data-srcs="assets/logos/thi.png" alt="TH Ingolstadt" /></span>
+        <span>
+          <span class="xp-title">B.Eng., Engineering &amp; Management</span>
+          <span class="xp-org">TH Ingolstadt · grade 1.5 · Data Science, AI decision systems</span>
+        </span>
+      </div>
+      <div class="xp-body">
+        Thesis at AIMotion Bavaria: clustering (K-means, Fuzzy c-means, Affinity Propagation) on
+        unlabelled vehicle-trajectory data from the rounD dataset. A vehicle's spatial properties
+        strongly predict its roundabout exit, and velocity profiles cluster tightly by exit, which
+        makes velocity a reliable predictor of behaviour.
+      </div>
+    </div>
+
+    <div class="certs">
+      <span class="label">Certified</span>
+      <span>Google Cloud Professional Data Engineer <span class="on">2025</span></span>
+      <span>NVIDIA Certified Associate, Generative AI &amp; LLMs <span class="on">2025</span></span>
+    </div>
+  </section>
+
+  <section class="band" id="writing" style="padding-bottom:56px">
+    <div class="sec-head">
+      <h2>Writing &amp; speaking</h2>
+      <span>Notes on getting GenAI past the pilot</span>
+    </div>
+
+    <a class="writing-row" href="writing/measure-rag-before-believing-it">
+      <div>
+        <div class="kicker">2026 · Essay</div>
+        <h3 class="serif">I measured my RAG system before believing it</h3>
+        <p>
+          Reranking looked like an obvious win. I built a calibrated eval harness around it, with the
+          judge checked against human labels and a paired bootstrap on the deltas, and that is how I
+          found out how much of the win was real.
+        </p>
+      </div>
+      <div class="aside">
+        <div>Read<span class="on">Essay ↗</span></div>
+        <div>Code<span class="on">spanscore</span></div>
+      </div>
+    </a>
+
+    <div class="writing-row" style="padding-top:30px">
+      <div>
+        <div class="label" style="margin-bottom:16px">Speaking on</div>
+        <div class="talks">
+          <div><span class="n">01</span><span>What the EU AI Act actually requires from your RAG system: an engineer's checklist</span></div>
+          <div><span class="n">02</span><span>Evaluating LLM output in production: the harness we wish we'd had on day one</span></div>
+          <div><span class="n">03</span><span>Why GenAI pilots die before production, and the three things that prevent it</span></div>
         </div>
       </div>
-    </section>
-
-    <section id="contact">
-      <h2 class="section-label">Contact</h2>
-      <div class="contact-row">
-        <a class="card" href="#" data-contact>
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span data-contact-label>email me</span>
-        </a>
-        <a class="card" href="https://github.com/aawais-ai" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a class="card" href="https://www.linkedin.com/in/aawais-ai" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          <span>LinkedIn</span>
-        </a>
+      <div class="speak-note">
+        Available for meetups and conferences in Germany, in German or English.
+        <a href="#contact">Invite me to speak.</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+</div>
 
-  <footer class="container">
-    <span>© 2026 Awais Ahmed</span>
-    <a href="#" data-contact data-contact-label>reveal email</a>
-  </footer>
+<section class="contact" id="contact">
+  <div class="container inner">
+    <div class="kicker">Contact</div>
+    <h2 class="serif">Is your GenAI system stuck between pilot and production?</h2>
+    <p>
+      Tell me where it broke. Thirty minutes, no pitch. If the audit isn't the right first step,
+      I'll say so. Ingolstadt, Germany; remote across the EU.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-dark" href="#" data-contact>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span data-contact-label>Reveal email</span>
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/aawais-ai" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="btn" href="https://github.com/aawais-ai" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-  <script>
-    // theme toggle
-    document.getElementById('theme-toggle').addEventListener('click', function () {
+<footer class="site">
+  <span>© 2026 Awais Ahmed</span>
+  <span class="place">Ingolstadt, Germany</span>
+</footer>
+
+<script>
+  // theme toggle
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    function sync() {
+      btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+    }
+    sync();
+    btn.addEventListener('click', function () {
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+      sync();
     });
+  })();
 
-    // email is never present in the HTML source — assembled here so
-    // address-harvesting crawlers scraping the static page find nothing.
-    (function () {
-      var p = ['moc.', 'siawa-a', '@', 'siawa'];
-      var addr = p.map(function (s) { return s.split('').reverse().join(''); }).reverse().join('');
-      document.querySelectorAll('[data-contact]').forEach(function (el) {
-        var revealed = false;
-        el.addEventListener('click', function (ev) {
-          el.href = 'mailto:' + addr;
-          var label = el.hasAttribute('data-contact-label') ? el : el.querySelector('[data-contact-label]');
-          if (label && !revealed) { label.textContent = addr; revealed = true; ev.preventDefault(); }
-        });
+  // email is never present in the HTML source; assembled here so
+  // address-harvesting crawlers scraping the static page find nothing.
+  (function () {
+    var p = ['moc.', 'siawa-a', '@', 'siawa'];
+    var addr = p.map(function (s) { return s.split('').reverse().join(''); }).reverse().join('');
+    document.querySelectorAll('[data-contact]').forEach(function (el) {
+      var revealed = false;
+      el.addEventListener('click', function (ev) {
+        el.href = 'mailto:' + addr;
+        var label = el.hasAttribute('data-contact-label') ? el : el.querySelector('[data-contact-label]');
+        if (label && !revealed) { label.textContent = addr; revealed = true; ev.preventDefault(); }
       });
-    })();
-
-    // company logos with graceful fallback to the initial letter
-    document.querySelectorAll('.xp-logo img').forEach(function (img) {
-      var srcs = (img.getAttribute('data-srcs') || '').split('|').filter(Boolean);
-      var i = 0;
-      function next() { if (i >= srcs.length) { img.remove(); return; } img.src = srcs[i++]; }
-      img.addEventListener('load', function () { img.style.opacity = 1; });
-      img.addEventListener('error', next);
-      next();
     });
-  </script>
+  })();
+
+  // company logos with graceful fallback: hide the tile if the file is missing
+  document.querySelectorAll('.xp-logo img').forEach(function (img) {
+    var srcs = (img.getAttribute('data-srcs') || '').split('|').filter(Boolean);
+    var i = 0;
+    function next() { if (i >= srcs.length) { img.remove(); return; } img.src = srcs[i++]; }
+    img.addEventListener('load', function () { img.style.opacity = 1; });
+    img.addEventListener('error', next);
+    next();
+  });
+</script>
 </body>
 </html>
