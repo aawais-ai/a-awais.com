@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mini PC Backup · Awais Ahmed</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<style>
+  @font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("/assets/fonts/archivo-var.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Newsreader";
+    font-style: normal;
+    font-weight: 300 500;
+    font-display: swap;
+    src: url("/assets/fonts/newsreader-var.woff2") format("woff2");
+  }
+  :root, [data-theme="light"] {
+    --paper: #faf9f5; --surface: #f0eee6; --ink: #141413; --mute: #5c5a54;
+    --rule: rgba(20,20,19,.22); --clay-deep: #a94f30;
+  }
+  [data-theme="dark"] {
+    --paper: #141413; --surface: #1f1e1d; --ink: #f5f4ef; --mute: #a3a09a;
+    --rule: rgba(245,244,239,.26); --clay-deep: #e08b6d;
+  }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, sans-serif;
+    min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .box { padding:24px; max-width:560px; text-align:left; }
+  h1 { font-family:"Newsreader", Georgia, serif; font-weight:400; font-size:44px;
+    letter-spacing:-0.02em; margin:0; line-height:1; color:var(--clay-deep); }
+  h2 { font-size:17px; margin:0; }
+  p { color:var(--mute); margin:14px 0 28px; font-size:16px; line-height:1.55; }
+  a { color:var(--ink); text-decoration:none; font-size:14px; font-weight:600;
+    border:1px solid var(--rule); padding:12px 20px; display:inline-block; }
+  a:hover { background:var(--surface); }
+</style>
+</head>
+<body>
+  <main class="box">
+    <h1>Mini PC Backup</h1>
+    <p>A private tool that saves encrypted backups of my home computer to my own Google Drive. It is not offered to anyone else.</p>
+    <h2 id="privacy">Privacy</h2>
+    <p>It can only see the files it created itself in Google Drive. It collects no data about other people, shares nothing and has no tracking. Access can be removed at any time in the Google account settings.</p>
+  </main>
+</body>
+</html>
